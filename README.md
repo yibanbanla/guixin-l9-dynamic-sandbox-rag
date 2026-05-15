@@ -8,6 +8,7 @@
 .
 ├── docs/
 │   ├── workflow.md
+│   ├── legacy_architecture_review.md
 │   ├── 方案设计.md
 │   ├── 出题和检索重构方案.md
 │   └── schema.md
@@ -56,6 +57,7 @@
 |---|---|
 | 四个 Agent System Prompt | `prompts/*.md` |
 | 状态机、异常熔断、Harness Engineering | `docs/workflow.md` |
+| 旧架构系统性缺陷审查 | `docs/legacy_architecture_review.md` |
 | 极客认证报告 JSON Schema | `schemas/geek_certification_report.schema.json` |
 | Mock 报告数据 | `examples/report.mock.json` |
 | Supabase PostgreSQL 新 DDL | `sql/ddl.sql` |
