@@ -103,21 +103,6 @@ curl -X POST http://127.0.0.1:8000/search \
 8. 应用层从快照发布 `candidate_vectors`。
 9. 灰度切换 B 端搜索到 L1/L2/L3 分层召回。
 
-## GitHub 发布说明
-
-当前交付目录已按仓库结构组织。发布为 GitHub Repo 时执行：
-
-```bash
-git init
-git add README.md requirements.txt search_pipeline.py docs prompts schemas sql examples
-git commit -m "deliver guixin l9 dynamic sandbox and hybrid search"
-git branch -M main
-git remote add origin <your-github-repo-url>
-git push -u origin main
-```
-
-发布后，将 GitHub Repo URL 回填到答题窗口即可满足最终提交形式。
-
 ## 关键约束
 
 - 不引入 Elasticsearch。
