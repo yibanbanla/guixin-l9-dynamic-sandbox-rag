@@ -1,0 +1,90 @@
+{
+  "report_id": "7b5ce879-2f4b-4887-88df-4a8f2f2e89a1",
+  "generated_at": "2026-05-15T11:30:00Z",
+  "candidate": {
+    "candidate_id": "2ad24a66-5c7e-4b6d-a22f-33f3f26c60ad",
+    "display_name": "候选人 A",
+    "seniority_signal": "senior",
+    "dominant_languages": ["Go", "Python"]
+  },
+  "assessment": {
+    "assessment_id": "ffdf31f1-fce6-4bb7-b28c-8a9447808e8e",
+    "role_code": "ai_backend_l9",
+    "combat_mode": "sandbox",
+    "verification_level": "L9_SANDBOX_VERIFIED",
+    "started_at": "2026-05-15T10:00:00Z",
+    "completed_at": "2026-05-15T10:45:00Z"
+  },
+  "overall": {
+    "score": 0.83,
+    "confidence": 0.88,
+    "summary": "候选人在 Redis 分布式锁故障场景中完成幂等释放、超时控制和基础降级策略，跨机房网络分区讨论仍有不足。",
+    "risk_flags": ["network_partition_depth_insufficient"]
+  },
+  "radar": {
+    "dimensions": [
+      {
+        "dimension_code": "concurrency",
+        "dimension_name": "并发控制",
+        "score": 0.86,
+        "support_atom_ids": [145, 146, 201]
+      },
+      {
+        "dimension_code": "fault_tolerance",
+        "dimension_name": "故障恢复",
+        "score": 0.79,
+        "support_atom_ids": [221, 222]
+      },
+      {
+        "dimension_code": "code_quality",
+        "dimension_name": "工程质量",
+        "score": 0.84,
+        "support_atom_ids": [301, 302]
+      },
+      {
+        "dimension_code": "system_design",
+        "dimension_name": "系统设计",
+        "score": 0.81,
+        "support_atom_ids": [410, 411]
+      }
+    ]
+  },
+  "ability_evidence": [
+    {
+      "atom_id": 145,
+      "ability_name": "Redis 分布式锁故障恢复",
+      "score": 0.82,
+      "confidence": 0.88,
+      "evidence": [
+        {
+          "type": "diff",
+          "ref": "diff:internal/lock/redis_lock.go",
+          "summary": "新增 token 校验和幂等释放路径。"
+        },
+        {
+          "type": "xrag_followup",
+          "ref": "xr:redis_failover_after_green_test",
+          "summary": "在 Redis 主节点切换追问下说明降级策略。"
+        }
+      ]
+    }
+  ],
+  "anti_fraud": {
+    "certificate_id": "GX-L9-20260515-000001",
+    "evidence_hash": "sha256:1f4c8bb74f3d5f5d1c3e9e01be45ad17361fd40e4cc69f0bd1de4f1a44525e66",
+    "report_hash": "sha256:54a7d87e182ba2f9d329eb0d3ff3aa5046a13553af02866be4d108cf9fd7a451",
+    "signature": "ed25519:mock-signature-for-sandbox-delivery",
+    "verification_url": "https://verify.guixin.example/cert/GX-L9-20260515-000001",
+    "issued_at": "2026-05-15T11:30:00Z"
+  },
+  "search_assets": {
+    "verified_skills": ["Go", "Redis", "Distributed Lock"],
+    "reranker_payload": "候选人在 Go RPC 残缺工程中定位 Redis 分布式锁悬挂问题，提交幂等释放、超时控制和降级策略，通过基础并发测试；跨机房分区讨论不完整。",
+    "vector_version": "ability-taxonomy-v1",
+    "top_atoms": [
+      {"atom_id": 145, "score": 0.82},
+      {"atom_id": 146, "score": 0.79},
+      {"atom_id": 201, "score": 0.86}
+    ]
+  }
+}
